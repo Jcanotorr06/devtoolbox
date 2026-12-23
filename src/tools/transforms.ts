@@ -1,10 +1,12 @@
 import type { ToolId } from "./catalog";
+import { extraTextTransforms } from "./extra-text-transforms.ts";
 
 type TransformResult = { text: string; note?: string; color?: string };
 type TransformValue = string | TransformResult;
 
 type TransformTool = {
   example: string;
+  filename?: string;
   options: readonly { value: string; label: string; example?: string }[];
   hint?: string;
   run: (
@@ -269,6 +271,7 @@ async function convertCsv(input: string, option: string) {
 }
 
 export const transforms = {
+  ...extraTextTransforms,
   json: {
     example:
       '{"project":"Dev Toolbox","browserOnly":true,"tools":["format","convert","generate"]}',

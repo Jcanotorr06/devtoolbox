@@ -17,6 +17,14 @@ const Markdown = dynamic(() => import("./markdown-workspace"), { loading });
 const Css = dynamic(() => import("./css-workspace"), { loading });
 const Email = dynamic(() => import("./email-workspace"), { loading });
 const Generator = dynamic(() => import("./generator-workspace"), { loading });
+const Cron = dynamic(() => import("./cron-workspace"), { loading });
+const JsonQuery = dynamic(() => import("./json-query-workspace"), { loading });
+const JsonSchema = dynamic(() => import("./json-schema-workspace"), { loading });
+const CsvExplorer = dynamic(() => import("./csv-explorer-workspace"), { loading });
+const Unicode = dynamic(() => import("./unicode-workspace"), { loading });
+const Contrast = dynamic(() => import("./contrast-workspace"), { loading });
+const Fixture = dynamic(() => import("./fixture-workspace"), { loading });
+const Qr = dynamic(() => import("./qr-workspace"), { loading });
 
 export function ToolWorkspace({ toolId }: { toolId: ToolId }) {
   if (isTransform(toolId))
@@ -35,5 +43,21 @@ export function ToolWorkspace({ toolId }: { toolId: ToolId }) {
     case "random":
     case "uuid":
       return <Generator key={toolId} id={toolId} />;
+    case "cron":
+      return <Cron />;
+    case "json-query":
+      return <JsonQuery />;
+    case "json-schema":
+      return <JsonSchema />;
+    case "csv-explorer":
+      return <CsvExplorer />;
+    case "unicode":
+      return <Unicode />;
+    case "contrast":
+      return <Contrast />;
+    case "fixture":
+      return <Fixture />;
+    case "qr":
+      return <Qr />;
   }
 }

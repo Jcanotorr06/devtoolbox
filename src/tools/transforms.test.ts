@@ -61,3 +61,42 @@ test("CSV conversion preserves quoting and rejects structurally malformed rows",
     /different number of columns/,
   );
 });
+
+test("cURL to Fetch preserves the method, repeated headers, and body", async () => {
+  const result = await transformConfig("curl-fetch").run(
+    [
+      "curl 'https://example.com/items' \\",
+      "-X PATCH -H 'x-example: one' -H 'x-example: two' \\",
+      '--json \'{"name":"Ada"}\'',
+    ].join("\n"),
+    "",
+  );
+  const code = typeof result === "string" ? result : result.text;
+  assert.match(code, /method: "PATCH"/);
+  assert.ok(code.includes('["x-example","one"]') && code.includes('["x-example","two"]'));
+  assert.ok(code.includes(`body: ${JSON.stringify('{"name":"Ada"}')}`));
+  await assert.rejects(
+    async () => transformConfig("curl-fetch").run("curl https://example.com --data @local.txt", ""),
+    /inline/i,
+  );
+});
+
+test("JSON to TypeScript merges objects nested within array samples", async () => {
+  const result = await transformConfig("json-typescript").run(
+    '[{"id":1,"profile":{"active":true}},{"id":"two","profile":{"city":"Panama"},"extra field":null}]',
+    "",
+  );
+  assert.match(String(result), /id: number \| string;/);
+  assert.match(String(result), /active\?: boolean;/);
+  assert.match(String(result), /city\?: string;/);
+  assert.match(String(result), /"extra field"\?: null;/);
+});
+
+test("text and string modes preserve order and distinguish whitespace from escapes", async () => {
+  const cleaner = transformConfig("text-cleaner");
+  assert.equal(await cleaner.run(" b \r\n\r\na\r\nb\r\n", "clean"), "b\r\na\r\n");
+  assert.equal(await cleaner.run(" b \r\n\r\na\r\nb\r\n", "clean-sort"), "a\r\nb\r\n");
+  const escaper = transformConfig("string-escaper");
+  assert.equal(await escaper.run("a\t \\t", "whitespace"), "a\\t\\x20\\\\t");
+  assert.equal(await escaper.run("<&>", "html"), "&lt;&amp;&gt;");
+});

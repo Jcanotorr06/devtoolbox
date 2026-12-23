@@ -147,7 +147,7 @@ export function TransformWorkspace({ id }: { id: TransformId }) {
               <CopyButton text={result?.text ?? ""} />
               <DownloadButton
                 text={result?.text ?? ""}
-                filename={`${id}-output.txt`}
+                filename={config.filename ?? `${id}-output.txt`}
               />
             </>
           }
