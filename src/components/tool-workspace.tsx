@@ -25,6 +25,17 @@ const Unicode = dynamic(() => import("./unicode-workspace"), { loading });
 const Contrast = dynamic(() => import("./contrast-workspace"), { loading });
 const Fixture = dynamic(() => import("./fixture-workspace"), { loading });
 const Qr = dynamic(() => import("./qr-workspace"), { loading });
+const JsonDiff = dynamic(() => import("./json-diff-workspace"), { loading });
+const EnvCompare = dynamic(() => import("./env-compare-workspace"), { loading });
+const Semver = dynamic(() => import("./semver-workspace"), { loading });
+const Har = dynamic(() => import("./har-workspace"), { loading });
+const JsonLines = dynamic(() => import("./json-lines-workspace"), { loading });
+const Gitignore = dynamic(() => import("./gitignore-workspace"), { loading });
+const TranslationCheck = dynamic(() => import("./translation-check-workspace"), { loading });
+const CssSpecificity = dynamic(() => import("./css-specificity-workspace"), { loading });
+const CssClamp = dynamic(() => import("./css-clamp-workspace"), { loading });
+const Xml = dynamic(() => import("./xml-workspace"), { loading });
+const ImageConverter = dynamic(() => import("./image-converter-workspace"), { loading });
 
 export function ToolWorkspace({ toolId }: { toolId: ToolId }) {
   if (isTransform(toolId))
@@ -59,5 +70,27 @@ export function ToolWorkspace({ toolId }: { toolId: ToolId }) {
       return <Fixture />;
     case "qr":
       return <Qr />;
+    case "json-diff":
+      return <JsonDiff />;
+    case "env-compare":
+      return <EnvCompare />;
+    case "semver":
+      return <Semver />;
+    case "har":
+      return <Har />;
+    case "json-lines":
+      return <JsonLines />;
+    case "gitignore":
+      return <Gitignore />;
+    case "translation-check":
+      return <TranslationCheck />;
+    case "css-specificity":
+      return <CssSpecificity />;
+    case "css-clamp":
+      return <CssClamp />;
+    case "xml":
+      return <Xml />;
+    case "image-converter":
+      return <ImageConverter />;
   }
 }

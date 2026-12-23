@@ -292,6 +292,105 @@ export const tools = [
     description: "Turn a URL or text into a scannable QR code and download a PNG.",
     keywords: "qrcode barcode scan mobile link image png",
   },
+  {
+    id: "json-diff",
+    slug: "json-diff",
+    name: "JSON Diff",
+    category: "inspectors",
+    icon: "diff",
+    description: "Compare JSON values by field and see what changed at each path.",
+    keywords: "compare objects payload structural changes before after",
+  },
+  {
+    id: "env-compare",
+    slug: "env-compare",
+    name: ".env Compare",
+    category: "inspectors",
+    icon: "files",
+    description: "Compare .env files for missing, extra, and duplicate keys.",
+    keywords: "dotenv environment variables .env.example config secrets compare",
+  },
+  {
+    id: "semver",
+    slug: "semver-playground",
+    name: "npm SemVer Playground",
+    category: "inspectors",
+    icon: "package",
+    description: "Check which versions satisfy an npm range and see how prereleases are handled.",
+    keywords: "semantic versioning package dependency match caret tilde comparator beta",
+  },
+  {
+    id: "har",
+    slug: "har-inspector",
+    name: "HAR Inspector",
+    category: "inspectors",
+    icon: "waterfall",
+    description: "Inspect a browser network export, filter requests, and view their timing waterfall.",
+    keywords: "http archive network devtools status host slow requests redirects size performance waterfall",
+  },
+  {
+    id: "json-lines",
+    slug: "json-lines-explorer",
+    name: "JSON Lines Explorer",
+    category: "inspectors",
+    icon: "scan-text",
+    description: "Filter JSON Lines records and find malformed lines in logs and data files.",
+    keywords: "jsonl ndjson newline delimited json logs errors requestid",
+  },
+  {
+    id: "gitignore",
+    slug: "gitignore-tester",
+    name: ".gitignore Tester",
+    category: "inspectors",
+    icon: "git-branch",
+    description: "Test paths against .gitignore patterns and see which rule matches.",
+    keywords: "git ignore glob patterns paths file directory negate exception check-ignore",
+  },
+  {
+    id: "translation-check",
+    slug: "translation-file-checker",
+    name: "Translation File Checker",
+    category: "inspectors",
+    icon: "languages",
+    description: "Compare locale files for missing keys, empty translations, and placeholder differences.",
+    keywords: "i18n l10n localization internationalization translations compare json messages",
+  },
+  {
+    id: "css-specificity",
+    slug: "css-specificity-calculator",
+    name: "CSS Specificity Calculator",
+    category: "inspectors",
+    icon: "calculator",
+    description: "Compare CSS selectors and see what contributes to their specificity.",
+    keywords: "cascade selector id class type pseudo scope is where not has",
+  },
+  {
+    id: "css-clamp",
+    slug: "css-clamp-generator",
+    name: "CSS clamp() Generator",
+    category: "generators",
+    icon: "ruler",
+    description: "Generate fluid CSS sizes between two viewport widths and preview the result.",
+    keywords: "fluid typography responsive spacing font size viewport vw interpolation",
+  },
+  {
+    id: "xml",
+    slug: "xml-formatter",
+    name: "XML Formatter",
+    category: "formatters",
+    icon: "code",
+    description: "Format and minify XML or find well-formedness errors by line and column.",
+    keywords: "xml markup pretty print beautify indent lint validate normalize",
+  },
+  {
+    id: "image-converter",
+    slug: "image-converter",
+    name: "Image Converter",
+    category: "converters",
+    icon: "image",
+    description: "Resize images locally and export PNG, JPEG, or WebP.",
+    keywords: "picture photo jpg dimensions width height resize quality compression canvas",
+  },
 ] as const satisfies readonly {
   id: string;
   slug: string;
@@ -324,10 +423,20 @@ export function searchTools(
   query: string,
   candidates: readonly Tool[] = tools,
 ) {
-  const words = query.trim().toLowerCase().split(/\s+/);
-  return candidates.filter((tool) => {
+  const term = query.trim().toLowerCase().replace(/\s+/g, " ");
+  const words = term.split(" ");
+  const matches = candidates.filter((tool) => {
     const haystack =
       `${tool.name} ${tool.description} ${tool.keywords} ${toolCategory(tool).label}`.toLowerCase();
     return words.every((word) => haystack.includes(word));
   });
+  if (!term) return matches;
+
+  function rank(tool: Tool) {
+    const name = tool.name.toLowerCase();
+    if (name === term) return 2;
+    return name.startsWith(term) ? 1 : 0;
+  }
+
+  return matches.sort((first, second) => rank(second) - rank(first));
 }
