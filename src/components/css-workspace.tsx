@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import { CopyButton, ErrorMessage, Panel } from "./tool-controls";
 
 export default function CssWorkspace() {
@@ -17,24 +19,27 @@ export default function CssWorkspace() {
 
   return (
     <Panel label="Conversion">
-      <div className="panel-body settings">
-        <label className="field">
-          Root font size (px)
-          <input
+      <FieldGroup className="panel-body">
+        <Field data-invalid={!validRoot}>
+          <FieldLabel htmlFor="css-root">Root font size (px)</FieldLabel>
+          <Input
+            id="css-root"
+            aria-invalid={!validRoot}
             type="number"
             min="0"
             step="any"
             value={root}
             onChange={(event) => setRoot(event.target.value)}
           />
-        </label>
+        </Field>
         <ErrorMessage
           error={validRoot ? "" : "Enter a root font size greater than zero."}
         />
         <div className="field-row">
-          <label className="field">
-            Pixels (px)
-            <input
+          <Field>
+            <FieldLabel htmlFor="css-pixels">Pixels (px)</FieldLabel>
+            <Input
+              id="css-pixels"
               type="number"
               step="any"
               value={unit === "px" ? amount : result}
@@ -43,10 +48,11 @@ export default function CssWorkspace() {
                 setAmount(event.target.value);
               }}
             />
-          </label>
-          <label className="field">
-            Root em (rem)
-            <input
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="css-rem">Root em (rem)</FieldLabel>
+            <Input
+              id="css-rem"
               type="number"
               step="any"
               value={unit === "rem" ? amount : result}
@@ -55,7 +61,7 @@ export default function CssWorkspace() {
                 setAmount(event.target.value);
               }}
             />
-          </label>
+          </Field>
         </div>
         <div className="control-actions">
           <CopyButton
@@ -63,7 +69,7 @@ export default function CssWorkspace() {
             label="Copy conversion"
           />
         </div>
-      </div>
+      </FieldGroup>
     </Panel>
   );
 }

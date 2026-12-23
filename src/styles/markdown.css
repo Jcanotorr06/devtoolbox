@@ -2,7 +2,7 @@
   min-height: 310px;
   max-height: 650px;
   overflow: auto;
-  background: var(--field);
+  background: var(--editor);
 }
 .markdown-preview > :first-child {
   margin-top: 0;
@@ -11,7 +11,8 @@
 .markdown-preview h2,
 .markdown-preview h3,
 .markdown-preview h4 {
-  font-family: var(--display);
+  font-family: var(--font-display);
+  font-weight: 600;
   line-height: 1.2;
 }
 .markdown-preview h1 {
@@ -27,16 +28,16 @@
   margin-block: 11px;
 }
 .markdown-preview a {
-  color: var(--accent);
+  color: var(--primary);
   text-decoration: underline;
 }
 .markdown-preview code,
 .markdown-preview pre {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
 }
 .markdown-preview code {
-  color: var(--mint);
-  background: var(--surface-raised);
+  color: var(--positive);
+  background: var(--muted);
   border-radius: 4px;
   padding: 2px 4px;
   font-size: 0.9em;
@@ -45,16 +46,16 @@
   overflow: auto;
   padding: 12px;
   border-radius: 7px;
-  background: var(--surface-raised);
+  background: var(--muted);
 }
 .markdown-preview pre code {
   padding: 0;
-  color: var(--text);
+  color: var(--foreground);
 }
 .markdown-preview th,
 .markdown-preview td {
   padding: 5px 8px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
 }
 .markdown-preview table {
   border-collapse: collapse;
@@ -62,21 +63,26 @@
 .markdown-preview blockquote {
   margin-inline: 0;
   padding-left: 12px;
-  border-left: 3px solid var(--line-strong);
-  color: var(--muted);
+  border-left: 3px solid var(--input);
+  color: var(--muted-foreground);
 }
+.markdown-preview :is(ul, ol) { padding-inline-start: 1.5rem; }
+.markdown-preview ul { list-style-type: disc; }
+.markdown-preview ol { list-style-type: decimal; }
+.markdown-preview .contains-task-list { list-style-type: none; }
+.markdown-preview .task-list-item input { margin-inline-end: 0.25rem; }
 .markdown-preview .image-alternative,
 .markdown-preview .hljs-comment {
-  color: var(--quiet);
+  color: var(--muted-foreground);
 }
 .markdown-preview .hljs-keyword,
 .markdown-preview .hljs-number {
-  color: var(--violet);
+  color: var(--encode);
 }
 .markdown-preview .hljs-string {
-  color: var(--mint);
+  color: var(--positive);
 }
 .markdown-preview .hljs-title,
 .markdown-preview .hljs-attr {
-  color: var(--blue);
+  color: var(--format);
 }

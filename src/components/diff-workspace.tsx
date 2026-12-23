@@ -3,6 +3,7 @@
 import { diffLines, type Change } from "diff";
 import { ArrowRight, FlaskConical } from "lucide-react";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Editor, ErrorMessage, Panel } from "./tool-controls";
 
 export default function DiffWorkspace() {
@@ -32,11 +33,11 @@ export default function DiffWorkspace() {
       }}
     >
       <div className="workspace-controls">
-        <button className="button primary-button" type="submit">
-          Compare <ArrowRight size={16} />
-        </button>
-        <button
-          className="button"
+        <Button type="submit">
+          Compare <ArrowRight data-icon="inline-end" />
+        </Button>
+        <Button
+          variant="outline"
           type="button"
           onClick={() => {
             const original = "npm install\nnpm run dev\n";
@@ -46,8 +47,8 @@ export default function DiffWorkspace() {
             compare(original, modified);
           }}
         >
-          <FlaskConical size={15} /> Example
-        </button>
+          <FlaskConical data-icon="inline-start" /> Example
+        </Button>
       </div>
       <ErrorMessage error={error} />
       <div className="panel-grid diff-inputs">

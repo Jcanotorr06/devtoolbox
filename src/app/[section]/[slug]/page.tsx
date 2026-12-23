@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { FavoriteButton } from "@/components/catalog-view";
 import { ToolIcon } from "@/components/tool-icon";
 import { ToolWorkspace } from "@/components/tool-workspace";
+import { Separator } from "@/components/ui/separator";
 import { toolCategory, tools, toolSection } from "@/tools/catalog";
 
 type Props = { params: Promise<{ section: string; slug: string }> };
@@ -33,20 +34,21 @@ export default async function ToolPage({ params }: Props) {
   const tool = await getTool(params);
   const category = toolCategory(tool);
   return (
-    <div className="page-frame workspace">
-      <nav className="breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Tool library</Link>
-        <ChevronRight size={14} />
-        <Link href={`/?tab=${category.id}#tools`}>{category.label}</Link>
+    <div className="page-frame @container">
+      <nav className="mb-5 flex items-center gap-2 text-sm text-muted-foreground" aria-label="Breadcrumb">
+        <Link className="rounded-sm hover:text-primary hover:underline" href="/">Tool library</Link>
+        <ChevronRight className="size-3.5" aria-hidden="true" />
+        <Link className="rounded-sm hover:text-primary hover:underline" href={`/?tab=${category.id}#tools`}>{category.label}</Link>
       </nav>
-      <header className="workspace-heading">
+      <header className="flex items-start gap-3 sm:gap-4">
         <ToolIcon tool={tool} />
-        <div>
-          <h1>{tool.name}</h1>
-          <p>{tool.description}</p>
+        <div className="min-w-0 flex-1">
+          <h1 className="font-display text-3xl leading-none font-semibold tracking-tight sm:text-5xl">{tool.name}</h1>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">{tool.description}</p>
         </div>
         <FavoriteButton tool={tool} />
       </header>
+      <Separator className="my-5 sm:my-6" />
       <ToolWorkspace toolId={tool.id} />
     </div>
   );

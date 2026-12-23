@@ -2,6 +2,8 @@
 
 import { Inbox, Mail, RefreshCw } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import {
   loadInbox,
   loadMessage,
@@ -56,16 +58,17 @@ function InboxView({ mailbox }: { mailbox: string }) {
       <Panel
         label="Inbox"
         actions={
-          <button
-            className="button small-button"
+          <Button
+            variant="outline"
+            size="sm"
             disabled={loading}
             onClick={() => {
               setLoading(true);
               setRefresh(refresh + 1);
             }}
           >
-            <RefreshCw size={15} /> Refresh
-          </button>
+            <RefreshCw data-icon="inline-start" /> Refresh
+          </Button>
         }
       >
         <div className="panel-body">
@@ -76,17 +79,21 @@ function InboxView({ mailbox }: { mailbox: string }) {
             </p>
           )}
           {!messages.length && !loading && !error && (
-            <div className="inbox-empty">
-              <Inbox size={27} />
-              <p>No messages yet</p>
-              <span>Send a test email to the address above, then refresh.</span>
-            </div>
+            <Empty>
+              <EmptyHeader>
+                <EmptyMedia variant="icon"><Inbox /></EmptyMedia>
+                <EmptyTitle>No messages yet</EmptyTitle>
+                <EmptyDescription>Send a test email to the address above, then refresh.</EmptyDescription>
+              </EmptyHeader>
+            </Empty>
           )}
           {messages.length > 0 && (
             <ul className="message-list">
               {messages.map((item) => (
                 <li key={item.id}>
-                  <button
+                  <Button
+                    variant="ghost"
+                    className="message-link"
                     disabled={item.id === messageId && !messageError}
                     onClick={() => {
                       setMessage(null);
@@ -97,7 +104,7 @@ function InboxView({ mailbox }: { mailbox: string }) {
                   >
                     <strong>{item.subject || "(No subject)"}</strong>
                     <span>{item.headerfrom}</span>
-                  </button>
+                  </Button>
                 </li>
               ))}
             </ul>
@@ -149,9 +156,8 @@ export default function EmailWorkspace() {
         actions={<CopyButton text={address} />}
       >
         <div className="panel-body">
-          {address && <p className="mono">{address}</p>}
-          <button
-            className="button primary-button"
+          {address && <p className="font-mono">{address}</p>}
+          <Button
             onClick={() => {
               const bytes = crypto.getRandomValues(new Uint8Array(8));
               setMailbox(
@@ -162,8 +168,8 @@ export default function EmailWorkspace() {
               );
             }}
           >
-            <Mail size={16} /> {address ? "New address" : "Create inbox"}
-          </button>
+            <Mail data-icon="inline-start" /> {address ? "New address" : "Create inbox"}
+          </Button>
         </div>
       </Panel>
       {mailbox && <InboxView key={mailbox} mailbox={mailbox} />}

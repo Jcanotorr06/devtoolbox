@@ -10,6 +10,7 @@ import rehypeHighlight from "rehype-highlight";
 import rehypeKatex from "rehype-katex";
 import "katex/dist/katex.min.css";
 import "@/styles/markdown.css";
+import { Button } from "@/components/ui/button";
 import { CopyButton, DownloadButton, Editor, Panel } from "./tool-controls";
 
 const example = [
@@ -30,9 +31,9 @@ export default function MarkdownWorkspace() {
   return (
     <>
       <div className="workspace-controls">
-        <button className="button" onClick={() => setMarkdown(example)}>
-          <FlaskConical size={15} /> Example
-        </button>
+        <Button variant="outline" onClick={() => setMarkdown(example)}>
+          <FlaskConical data-icon="inline-start" /> Example
+        </Button>
         <DownloadButton text={markdown} filename="document.md" />
       </div>
       <div className="panel-grid">
@@ -41,14 +42,15 @@ export default function MarkdownWorkspace() {
           actions={
             <>
               <CopyButton text={markdown} />
-              <button
-                className="icon-button"
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={() => setMarkdown("")}
                 aria-label="Clear markdown"
                 disabled={!markdown}
               >
-                <Eraser size={17} />
-              </button>
+                <Eraser />
+              </Button>
             </>
           }
         >

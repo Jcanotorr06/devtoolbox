@@ -1,6 +1,9 @@
 "use client";
 
 import { FlaskConical } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import { useEffect, useState } from "react";
 import type { RegexResponse } from "@/tools/regex.worker";
 import { Editor, ErrorMessage, Panel } from "./tool-controls";
@@ -71,11 +74,12 @@ export default function RegexWorkspace() {
   return (
     <>
       <div className="workspace-controls">
-        <div className="field-row regex-fields">
-          <label className="field">
-            Pattern
-            <input
-              className="mono"
+        <FieldGroup className="grid flex-[1_1_16rem] grid-cols-[minmax(0,1fr)_5rem] gap-3">
+          <Field>
+            <FieldLabel htmlFor="regex-pattern">Pattern</FieldLabel>
+            <Input
+              id="regex-pattern"
+              className="font-mono"
               spellCheck={false}
               value={pattern}
               onChange={(event) =>
@@ -83,11 +87,12 @@ export default function RegexWorkspace() {
               }
               placeholder="e.g. (?<word>\w+)"
             />
-          </label>
-          <label className="field">
-            Flags
-            <input
-              className="mono"
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="regex-flags">Flags</FieldLabel>
+            <Input
+              id="regex-flags"
+              className="font-mono"
               spellCheck={false}
               value={flags}
               onChange={(event) =>
@@ -95,15 +100,15 @@ export default function RegexWorkspace() {
               }
               placeholder="gim"
             />
-          </label>
-        </div>
-        <button
+          </Field>
+        </FieldGroup>
+        <Button
           type="button"
-          className="button"
+          variant="outline"
           onClick={() => setInput(example)}
         >
-          <FlaskConical size={15} /> Example
-        </button>
+          <FlaskConical data-icon="inline-start" /> Example
+        </Button>
       </div>
       <ErrorMessage error={error} />
       <div className="panel-grid">

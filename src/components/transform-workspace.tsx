@@ -2,6 +2,9 @@
 
 import { ArrowRight, Eraser, FlaskConical } from "lucide-react";
 import { useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { transformConfig } from "@/tools/transforms";
 import {
   CopyButton,
@@ -65,12 +68,12 @@ export function TransformWorkspace({ id }: { id: TransformId }) {
         void run(input, option);
       }}
     >
-      <div className="workspace-controls">
+      <FieldGroup className="mb-4 flex-row flex-wrap items-end gap-3">
         {config.options.length > 0 && (
-          <label className="field compact-field">
-            <span id="transform-mode-label">Mode</span>
-            <select
-              aria-labelledby="transform-mode-label"
+          <Field orientation="horizontal" className="w-auto">
+            <FieldLabel htmlFor="transform-mode">Mode</FieldLabel>
+            <NativeSelect
+              id="transform-mode"
               value={option}
               onChange={(event) => {
                 reset();
@@ -78,43 +81,43 @@ export function TransformWorkspace({ id }: { id: TransformId }) {
               }}
             >
               {config.options.map((item) => (
-                <option key={item.value} value={item.value}>
+                <NativeSelectOption key={item.value} value={item.value}>
                   {item.label}
-                </option>
+                </NativeSelectOption>
               ))}
-            </select>
-          </label>
+            </NativeSelect>
+          </Field>
         )}
         <div className="control-actions">
-          <button
+          <Button
             type="submit"
-            className="button primary-button"
             disabled={running}
           >
-            Run <ArrowRight size={16} />
-          </button>
-          <button type="button" className="button" onClick={loadExample}>
-            <FlaskConical size={15} /> Example
-          </button>
+            Run <ArrowRight data-icon="inline-end" />
+          </Button>
+          <Button type="button" variant="outline" onClick={loadExample}>
+            <FlaskConical data-icon="inline-start" /> Example
+          </Button>
         </div>
-      </div>
+      </FieldGroup>
       {config.hint && <p className="muted workspace-hint">{config.hint}</p>}
       <ErrorMessage error={error} />
       <div className="panel-grid">
         <Panel
           label="Input"
           actions={
-            <button
+            <Button
               type="button"
-              className="button small-button"
+              variant="ghost"
+              size="sm"
               onClick={() => {
                 reset();
                 setInput("");
               }}
               disabled={!input && !result && !error}
             >
-              <Eraser size={15} /> Clear
-            </button>
+              <Eraser data-icon="inline-start" /> Clear
+            </Button>
           }
         >
           <Editor

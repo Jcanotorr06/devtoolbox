@@ -1,9 +1,9 @@
 export const categories = [
-  { id: "formatters", label: "Format", tone: "mint" },
-  { id: "converters", label: "Convert", tone: "blue" },
-  { id: "encoders", label: "Encode", tone: "violet" },
-  { id: "generators", label: "Generate", tone: "amber" },
-  { id: "inspectors", label: "Inspect", tone: "rose" },
+  { id: "formatters", label: "Format" },
+  { id: "converters", label: "Convert" },
+  { id: "encoders", label: "Encode" },
+  { id: "generators", label: "Generate" },
+  { id: "inspectors", label: "Inspect" },
 ] as const;
 
 type Category = (typeof categories)[number]["id"];

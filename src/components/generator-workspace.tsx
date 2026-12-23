@@ -2,6 +2,11 @@
 
 import { Eraser, RefreshCw } from "lucide-react";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Field, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import {
   characterSets,
   generateStrings,
@@ -59,12 +64,13 @@ export default function GeneratorWorkspace({ id }: { id: "random" | "uuid" }) {
     >
       <ErrorMessage error={error} />
       <div className="panel-grid">
-        <Panel label="Settings" className="settings-panel">
-          <div className="panel-body settings">
+        <Panel label="Settings">
+          <FieldGroup className="panel-body">
             <div className="field-row">
-              <label className="field">
-                Count
-                <input
+              <Field>
+                <FieldLabel htmlFor="generator-count">Count</FieldLabel>
+                <Input
+                  id="generator-count"
                   type="number"
                   min="1"
                   max="1000"
@@ -72,11 +78,12 @@ export default function GeneratorWorkspace({ id }: { id: "random" | "uuid" }) {
                   onChange={(event) => setCount(event.target.value)}
                   required
                 />
-              </label>
+              </Field>
               {random && (
-                <label className="field">
-                  Length
-                  <input
+                <Field>
+                  <FieldLabel htmlFor="generator-length">Length</FieldLabel>
+                  <Input
+                    id="generator-length"
                     type="number"
                     min="1"
                     max="1024"
@@ -84,29 +91,30 @@ export default function GeneratorWorkspace({ id }: { id: "random" | "uuid" }) {
                     onChange={(event) => setLength(event.target.value)}
                     required
                   />
-                </label>
+                </Field>
               )}
             </div>
             {random && (
               <>
-                <label className="field">
-                  <span id="separator-label">Separator</span>
-                  <select
-                    aria-labelledby="separator-label"
+                <Field>
+                  <FieldLabel htmlFor="generator-separator">Separator</FieldLabel>
+                  <NativeSelect
+                    id="generator-separator"
                     value={separator}
                     onChange={(event) => setSeparator(event.target.value)}
                   >
-                    <option value={"\n"}>New line</option>
-                    <option value=", ">Comma</option>
-                    <option value=" ">Space</option>
-                    <option value="">None</option>
-                    <option value="custom">Custom</option>
-                  </select>
-                </label>
+                    <NativeSelectOption value={"\n"}>New line</NativeSelectOption>
+                    <NativeSelectOption value=", ">Comma</NativeSelectOption>
+                    <NativeSelectOption value=" ">Space</NativeSelectOption>
+                    <NativeSelectOption value="">None</NativeSelectOption>
+                    <NativeSelectOption value="custom">Custom</NativeSelectOption>
+                  </NativeSelect>
+                </Field>
                 {separator === "custom" && (
-                  <label className="field">
-                    Custom separator
-                    <input
+                  <Field>
+                    <FieldLabel htmlFor="generator-custom">Custom separator</FieldLabel>
+                    <Input
+                      id="generator-custom"
                       type="text"
                       value={customSeparator}
                       maxLength={32}
@@ -114,33 +122,35 @@ export default function GeneratorWorkspace({ id }: { id: "random" | "uuid" }) {
                         setCustomSeparator(event.target.value)
                       }
                     />
-                  </label>
+                  </Field>
                 )}
-                <fieldset className="checks">
-                  <legend>Character sets</legend>
-                  {characterSets.map(({ label }) => (
-                    <label key={label}>
-                      <input
-                        type="checkbox"
-                        checked={selected.includes(label)}
-                        onChange={(event) =>
-                          setSelected(
-                            event.target.checked
-                              ? [...selected, label]
-                              : selected.filter((value) => value !== label),
-                          )
-                        }
-                      />
-                      {label}
-                    </label>
-                  ))}
-                </fieldset>
+                <FieldSet>
+                  <FieldLegend variant="label">Character sets</FieldLegend>
+                  <FieldGroup className="grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] gap-3">
+                    {characterSets.map(({ label }) => (
+                      <Field orientation="horizontal" key={label}>
+                        <Checkbox
+                          id={`charset-${label}`}
+                          checked={selected.includes(label)}
+                          onCheckedChange={(checked) =>
+                            setSelected(
+                              checked
+                                ? [...selected, label]
+                                : selected.filter((value) => value !== label),
+                            )
+                          }
+                        />
+                        <FieldLabel htmlFor={`charset-${label}`}>{label}</FieldLabel>
+                      </Field>
+                    ))}
+                  </FieldGroup>
+                </FieldSet>
               </>
             )}
-            <button type="submit" className="button primary-button">
-              <RefreshCw size={16} /> Generate
-            </button>
-          </div>
+            <Button type="submit" className="self-start">
+              <RefreshCw data-icon="inline-start" /> Generate
+            </Button>
+          </FieldGroup>
         </Panel>
         <Panel
           label="Output"
@@ -151,15 +161,16 @@ export default function GeneratorWorkspace({ id }: { id: "random" | "uuid" }) {
                 text={output}
                 filename={random ? "random-strings.txt" : "uuids.txt"}
               />
-              <button
+              <Button
                 type="button"
-                className="icon-button"
+                variant="ghost"
+                size="icon-sm"
                 disabled={!output}
                 aria-label="Clear output"
                 onClick={() => setOutput("")}
               >
-                <Eraser size={17} />
-              </button>
+                <Eraser />
+              </Button>
             </>
           }
         >

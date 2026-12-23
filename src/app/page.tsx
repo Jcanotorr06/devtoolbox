@@ -1,104 +1,40 @@
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Braces,
-  Check,
-  ShieldCheck,
-} from "lucide-react";
-import Link from "next/link";
+import { ShieldCheck } from "lucide-react";
+import Image from "next/image";
 import { Suspense } from "react";
 import { Catalog, CatalogFallback } from "@/components/catalog-view";
-import { repository, tools } from "@/tools/catalog";
+import { Separator } from "@/components/ui/separator";
 
 export default function HomePage() {
   return (
-    <div className="page-frame home">
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <h1 id="hero-title">
-            Everyday tools <br />
-            for <em>developers.</em>
+    <div className="page-frame">
+      <header className="flex items-center justify-between gap-4 pb-7 sm:gap-8 sm:pb-9">
+        <div>
+          <h1 className="font-display text-4xl leading-none font-semibold tracking-tight sm:text-6xl">
+            Tool library
           </h1>
-          <p>
-            Format, convert, generate, and debug in one place. Free, open
-            source, and built for your daily workflow.
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Format data, convert values, and debug text in your browser.
           </p>
-          <div className="hero-actions">
-            <a className="button primary-button" href="#tools">
-              Browse tools <ArrowDown size={16} />
-            </a>
-            <a className="text-link" href={repository}>
-              View source <ArrowUpRight size={16} />
-            </a>
-          </div>
         </div>
-        <div className="hero-visual">
-          <div className="mini-editor">
-            <div className="mini-top">
-              <Braces size={16} />
-              <Link
-                href="/tools/json-formatter"
-                className="mini-editor-link"
-                aria-label="toolbox.json, open in JSON Formatter"
-              >
-                toolbox.json
-              </Link>
-              <span className="mini-open">
-                <ArrowUpRight size={15} />
-              </span>
-            </div>
-            <div className="mini-code" aria-hidden="true">
-              <span>
-                <i>1</i>
-                <b>{"{"}</b>
-              </span>
-              <span>
-                <i>2</i>
-                {"  "}
-                <b>&quot;toolkit&quot;</b>
-                {": "}
-                <strong>&quot;Dev Toolbox&quot;</strong>
-                {","}
-              </span>
-              <span>
-                <i>3</i>
-                {"  "}
-                <b>&quot;tools&quot;</b>
-                {": "}
-                <em>{tools.length}</em>
-                {","}
-              </span>
-              <span>
-                <i>4</i>
-                {"  "}
-                <b>&quot;openSource&quot;</b>
-                {": "}
-                <em>true</em>
-              </span>
-              <span>
-                <i>5</i>
-                <b>{"}"}</b>
-              </span>
-            </div>
-            <div className="mini-bottom" aria-hidden="true">
-              <Check size={13} />
-              <span>Valid JSON</span>
-              <span>UTF-8</span>
-            </div>
-          </div>
-        </div>
-      </section>
+        <Image
+          src="/icons/android-icon-192x192.png"
+          alt=""
+          width={112}
+          height={112}
+          unoptimized
+          className="size-19 shrink-0 sm:size-28"
+        />
+      </header>
+      <div className="relative mb-5 sm:mb-7">
+        <Separator />
+        <div aria-hidden="true" className="brand-stripe absolute inset-y-0 left-0 w-24" />
+      </div>
       <Suspense fallback={<CatalogFallback />}>
         <Catalog />
       </Suspense>
-      <footer className="site-footer">
-        <span>
-          <ShieldCheck size={16} /> Tool inputs stay in your browser. Temporary
-          Email uses Maildrop.
-        </span>
-        <a href={repository}>
-          Open source <ArrowUpRight size={14} />
-        </a>
+      <footer className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+        <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
+        <p>Tool inputs stay in your browser. Temporary Email uses Maildrop.</p>
       </footer>
     </div>
   );

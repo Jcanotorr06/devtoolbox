@@ -1,7 +1,12 @@
 "use client";
 
-import { Check, Copy, Download } from "lucide-react";
+import { Check, CircleAlert, Copy, Download } from "lucide-react";
 import { type ComponentProps, type ReactNode, useState } from "react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 
 export function Panel({
   label,
@@ -15,20 +20,22 @@ export function Panel({
   className?: string;
 }) {
   return (
-    <section className={`tool-panel ${className}`} aria-label={label}>
-      <div className="panel-heading">
-        <h2>{label}</h2>
-        {actions && <div className="panel-actions">{actions}</div>}
-      </div>
-      {children}
-    </section>
+    <Card role="region" aria-label={label} className={cn("min-w-0 gap-0 border py-0 ring-0", className)}>
+      <CardHeader className="flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-none border-b px-3 py-2 sm:px-4">
+        <CardTitle><h2>{label}</h2></CardTitle>
+        {actions && <div className="flex flex-wrap items-center gap-1">{actions}</div>}
+      </CardHeader>
+      <CardContent className="flex min-w-0 flex-1 flex-col p-0">
+        {children}
+      </CardContent>
+    </Card>
   );
 }
 
-export function Editor(props: ComponentProps<"textarea">) {
+export function Editor({ className, ...props }: ComponentProps<typeof Textarea>) {
   return (
-    <textarea
-      className="editor"
+    <Textarea
+      className={cn("editor", className)}
       spellCheck={false}
       autoCapitalize="off"
       autoCorrect="off"
@@ -51,9 +58,10 @@ export function CopyButton({
   const current = feedback?.text === text ? feedback : null;
   return (
     <>
-      <button
+      <Button
         type="button"
-        className="button small-button"
+        variant="outline"
+        size="sm"
         disabled={!text}
         onClick={async () => {
           try {
@@ -64,11 +72,11 @@ export function CopyButton({
           }
         }}
       >
-        {current?.success ? <Check size={15} /> : <Copy size={15} />}
+        {current?.success ? <Check data-icon="inline-start" /> : <Copy data-icon="inline-start" />}
         {current?.success ? "Copied" : label}
-      </button>
+      </Button>
       <span
-        className={current?.success === false ? "copy-error" : "sr-only"}
+        className={current?.success === false ? "max-w-55 text-xs text-destructive" : "sr-only"}
         role="status"
       >
         {current
@@ -89,9 +97,10 @@ export function DownloadButton({
   filename: string;
 }) {
   return (
-    <button
+    <Button
       type="button"
-      className="button small-button"
+      variant="outline"
+      size="sm"
       disabled={!text}
       onClick={() => {
         const url = URL.createObjectURL(
@@ -106,17 +115,18 @@ export function DownloadButton({
         window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       }}
     >
-      <Download size={15} /> Download
-    </button>
+      <Download data-icon="inline-start" /> Download
+    </Button>
   );
 }
 
 export function ErrorMessage({ error }: { error: string }) {
   return (
     error && (
-      <p className="error-message" role="alert">
-        {error}
-      </p>
+      <Alert variant="destructive" className="mb-3 wrap-anywhere">
+        <CircleAlert />
+        <AlertDescription>{error}</AlertDescription>
+      </Alert>
     )
   );
 }
