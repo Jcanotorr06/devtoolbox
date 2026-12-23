@@ -41,16 +41,11 @@ then, clone it to your local machine:
 gh repo clone <your-github-name>/devtoolbox
 ```
 
-This project uses [yarn](https://yarnpkg.com/) as its package manager. Install it if you haven't already:
+Install Node.js 22 or later. Use npm to install the project's dependencies:
 
 ```bash
-npm install -g yarn
-```
-
-Then, install the project's dependencies:
-
-```bash
-yarn install
+npm ci
+npm run dev
 ```
 
 ### Implement your changes
@@ -63,7 +58,7 @@ git add <file> && git commit -m "feat/fix/chore/docs: commit message"
 
 ### When you're done
 
-- Check that your code follows the project's style guidelines
+- Run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build`.
 - Please also make a manual, functional test of your changes.
 
 

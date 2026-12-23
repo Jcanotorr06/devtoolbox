@@ -1,46 +1,30 @@
-![logo](public/icons/android-icon-192x192.png)
-
 # Dev Toolbox
 
-[![Project Version](https://img.shields.io/github/package-json/v/Jcanotorr06/devtoolbox?style=flat-square)](https://github.com/Jcanotorr06/devtoolbox/releases)
-[![Project License](https://img.shields.io/github/license/Jcanotorr06/devtoolbox?style=flat-square)](https://github.com/Jcanotorr06/devtoolbox/blob/main/LICENSE)
+Free, open-source tools for formatting, converting, and debugging data. Search the catalog by name or task, press Ctrl+K or ⌘+K to jump to a tool, or star tools to keep them in your favorites.
 
-Dev Toolbox is a free and open source collection of tools for everyday use to speed up your daily workflow as a developer. Within this app, you can find temporary email, generators (password, lorem ipsum, hash), converters (url parser, yaml/json/csv, number base, cURL), encoders/decoders (Base64, Hex, URL), beautifiers/minifiers (JSON, HTML, CSS, JS), and more.
+| Category | Tools                                                                |
+| -------- | -------------------------------------------------------------------- |
+| Format   | JSON formatter, SQL formatter, XML formatter, Markdown editor, text cleaner |
+| Convert  | YAML ↔ JSON, CSV ↔ JSON, timestamps, CSS units, colors, number bases, cURL to Fetch, JSON to TypeScript, image converter |
+| Encode   | Base64 and Base64URL, URL components and form values, string escaper |
+| Generate | UUID v4, random strings, SHA digests, temporary email, seeded JSON and CSV fixtures, QR codes, CSS clamp() |
+| Inspect  | Regular expressions, text and JSON diffs, URLs, JWT header and payload, cron schedules, JSONPath queries, JSON Schema, CSV tables, Unicode, color contrast, .env comparison, npm SemVer ranges, HAR files, JSON Lines, .gitignore patterns, translation files, CSS specificity |
 
-## Run Locally
+Tool inputs stay in the browser. Favorites and theme preferences are saved locally. The temporary email workspace connects to [Maildrop](https://maildrop.cc/), which provides public inboxes for sample messages. Markdown previews display image descriptions without requesting remote images.
 
-First, install dependencies: 
+## Run locally
 
-```bash
-yarn install
+Use Node.js 22 or later.
+
+```sh
+npm ci
+npm run dev
 ```
 
-Next, run: 
+Open [localhost:3000](http://localhost:3000). For a production build, run `npm run build` followed by `npm start`.
 
-```bash
-yarn dev
-```
+## Codebase
 
-## Tech Stack
+The app uses Next.js App Router, React, TypeScript, and CSS. [The catalog](src/tools/catalog.ts) controls tool routes, search, and category filters. [Transform implementations](src/tools/transforms.ts) share an input and output workspace. Tools with specialized interactions have their own workspace in [src/components](src/components). Run `npm test`, `npm run lint`, and `npm run typecheck` before contributing.
 
-This is a T3 Stack project bootstraped with `create-t3-app`.
-This project's stack is mainly comprised of:
-
-- [Next.js](https://nextjs.org/)
-- [Typescript](https://www.typescriptlang.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [DaisyUI](https://daisyui.com/)
-- [Zustand](https://zustand-demo.pmnd.rs/)
-- [Framer Motion](https://www.framer.com/motion/)
-- [Tanstack Query](https://tanstack.com/query/v4/)
-
-## Contributors
-
-We 💖 contributors! Feel free to contribute to this project but **please read the [Contributing Guidelines](CONTRIBUTING.md) before opening an issue or PR** so you understand the branching strategy and local development environment.
-
-<a href="https://github.com/jcanotorr06/devtoolbox/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=jcanotorr06/devtoolbox" />
-</a>
-
-Made with [contrib.rocks](https://contrib.rocks).
-
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the project’s contribution workflow.
