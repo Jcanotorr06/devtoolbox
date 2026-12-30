@@ -35,6 +35,15 @@ test("contrast uses the visible colors after compositing transparency", () => {
   assert.ok(Math.abs(analyzeContrast("#000", "#fff").ratio - 21) < 0.001);
   assert.ok(analyzeContrast("rgb(0 0 0 / 0.5)", "#fff").ratio < 5);
   assert.equal(analyzeContrast("transparent", "#abc").ratio, 1);
+  assert.equal(
+    analyzeContrast("0000AE", "#fff").textColor,
+    analyzeContrast("#0000AE", "#fff").textColor,
+  );
+  assert.equal(
+    analyzeContrast("color(display-p3 1 0 0)", "#fff").textColor,
+    analyzeContrast("#ff0000", "#fff").textColor,
+  );
+  assert.throws(() => analyzeContrast("not-a-color", "#fff"), /valid text color/);
 });
 
 test("JSONPath filters return both values and paths with escaped property names", () => {
