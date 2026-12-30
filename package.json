@@ -18,7 +18,7 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "node --experimental-strip-types --test src/tools/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
