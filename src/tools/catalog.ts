@@ -397,7 +397,7 @@ export const tools = [
     name: "Color Shades Generator",
     category: "generators",
     icon: "palette",
-    description: "Generate tints and shades for any color and copy HEX values or CSS variables.",
+    description: "Generate tints and shades for an opaque CSS color and copy HEX, RGB, HSL, or CSS variables.",
     keywords: "color palette tints shades lighter darker mix css variables hex rgb hsl",
   },
 ] as const satisfies readonly {

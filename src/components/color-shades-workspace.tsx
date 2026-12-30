@@ -8,8 +8,13 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import {
   type ColorFormat,
   type ColorSwatch,
+  DEFAULT_BASE_COLOR,
+  DEFAULT_SHADE_STEPS,
   formatShadesCss,
   generateColorShades,
+  MAX_SHADE_STEPS,
+  MIN_SHADE_STEPS,
+  resolvePickerHex,
 } from "@/tools/color-shades";
 import { CopyButton, ErrorMessage, errorText, Panel } from "./tool-controls";
 
@@ -58,7 +63,7 @@ function SwatchGrid({
               }}
               aria-label={`Copy ${title.toLowerCase()} ${prefix}${swatch.percentage}%: ${value}`}
             >
-              <span className="flex w-full items-center justify-between gap-1 text-xs font-medium opacity-90">
+              <span className="flex w-full items-center justify-between gap-1 text-xs font-medium">
                 <span className="tabular-nums">
                   {prefix}
                   {swatch.percentage}%
@@ -67,7 +72,7 @@ function SwatchGrid({
                   <Check className="size-3.5 shrink-0" aria-hidden="true" />
                 ) : (
                   <Copy
-                    className="size-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-80 group-focus-visible:opacity-80"
+                    className="size-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
                     aria-hidden="true"
                   />
                 )}
@@ -84,8 +89,8 @@ function SwatchGrid({
 }
 
 export default function ColorShadesWorkspace() {
-  const [colorInput, setColorInput] = useState("#80249d");
-  const [stepsInput, setStepsInput] = useState("10");
+  const [colorInput, setColorInput] = useState(DEFAULT_BASE_COLOR);
+  const [stepsInput, setStepsInput] = useState(String(DEFAULT_SHADE_STEPS));
   const [format, setFormat] = useState<ColorFormat>("hex");
   const [copied, setCopied] = useState<{
     key: string;
@@ -94,6 +99,7 @@ export default function ColorShadesWorkspace() {
   } | null>(null);
 
   const { result, error } = readShades(colorInput, stepsInput);
+  const pickerHex = resolvePickerHex(colorInput) ?? DEFAULT_BASE_COLOR;
   const css = result ? formatShadesCss(result, format) : "";
 
   async function handleCopySwatch(key: string, value: string) {
@@ -110,65 +116,73 @@ export default function ColorShadesWorkspace() {
       <ErrorMessage error={error} />
       <div className="space-y-4">
         <Panel label="Color settings">
-          <FieldGroup className="panel-body grid gap-4 sm:grid-cols-[minmax(0,1fr)_8rem_8rem]">
-            <Field>
-              <FieldLabel htmlFor="shades-color">Base color</FieldLabel>
-              <div className="flex items-center gap-2">
-                <input
-                  aria-label="Color picker"
-                  type="color"
-                  className="h-8 w-10 shrink-0 cursor-pointer rounded-md border border-input bg-transparent p-0.5"
-                  value={result?.base.hex ?? "#80249d"}
-                  onChange={(event) => {
-                    setCopied(null);
-                    setColorInput(event.target.value);
-                  }}
-                />
+          <div className="panel-body space-y-3">
+            <FieldGroup className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_8rem_8rem]">
+              <Field>
+                <FieldLabel htmlFor="shades-color">Base color</FieldLabel>
+                <div className="flex items-center gap-2">
+                  <input
+                    aria-label="Color picker"
+                    type="color"
+                    className="h-8 w-10 shrink-0 cursor-pointer rounded-md border border-input bg-transparent p-0.5"
+                    value={pickerHex}
+                    onChange={(event) => {
+                      setCopied(null);
+                      setColorInput(event.target.value);
+                    }}
+                  />
+                  <Input
+                    id="shades-color"
+                    className="font-mono"
+                    value={colorInput}
+                    placeholder="#80249d, 0000AE, rgb(128 36 157), rebeccapurple"
+                    spellCheck={false}
+                    autoCapitalize="none"
+                    onChange={(event) => {
+                      setCopied(null);
+                      setColorInput(event.target.value);
+                    }}
+                  />
+                </div>
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="shades-steps">Steps</FieldLabel>
                 <Input
-                  id="shades-color"
-                  className="font-mono"
-                  value={colorInput}
-                  placeholder="#80249d, rgb(128 36 157), rebeccapurple"
-                  spellCheck={false}
-                  autoCapitalize="none"
+                  id="shades-steps"
+                  type="number"
+                  min={MIN_SHADE_STEPS}
+                  max={MAX_SHADE_STEPS}
+                  step={1}
+                  value={stepsInput}
                   onChange={(event) => {
                     setCopied(null);
-                    setColorInput(event.target.value);
+                    setStepsInput(event.target.value);
                   }}
                 />
-              </div>
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="shades-steps">Steps</FieldLabel>
-              <Input
-                id="shades-steps"
-                type="number"
-                min={2}
-                max={24}
-                step={1}
-                value={stepsInput}
-                onChange={(event) => {
-                  setCopied(null);
-                  setStepsInput(event.target.value);
-                }}
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="shades-format">Copy format</FieldLabel>
-              <NativeSelect
-                id="shades-format"
-                value={format}
-                onChange={(event) => {
-                  setCopied(null);
-                  setFormat(event.target.value as ColorFormat);
-                }}
-              >
-                <NativeSelectOption value="hex">HEX</NativeSelectOption>
-                <NativeSelectOption value="rgb">RGB</NativeSelectOption>
-                <NativeSelectOption value="hsl">HSL</NativeSelectOption>
-              </NativeSelect>
-            </Field>
-          </FieldGroup>
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="shades-format">Copy format</FieldLabel>
+                <NativeSelect
+                  id="shades-format"
+                  value={format}
+                  onChange={(event) => {
+                    setCopied(null);
+                    setFormat(event.target.value as ColorFormat);
+                  }}
+                >
+                  <NativeSelectOption value="hex">HEX</NativeSelectOption>
+                  <NativeSelectOption value="rgb">RGB</NativeSelectOption>
+                  <NativeSelectOption value="hsl">HSL</NativeSelectOption>
+                </NativeSelect>
+              </Field>
+            </FieldGroup>
+            <p className="muted text-xs">
+              Supports a single opaque CSS color: HEX (with or without #), named
+              colors, rgb(), hsl(), hwb(), lab(), lch(), oklab(), oklch(), and
+              color(). Wide-gamut colors are clipped to sRGB; transparent colors
+              and CSS functions like color-mix() are not supported.
+            </p>
+          </div>
         </Panel>
 
         <Panel
@@ -233,8 +247,8 @@ export default function ColorShadesWorkspace() {
             </div>
           ) : (
             <p className="panel-body text-sm text-muted-foreground">
-              Enter a valid base color and step count (2–24) to generate tints
-              and shades.
+              Enter a valid opaque base color and step count ({MIN_SHADE_STEPS}–
+              {MAX_SHADE_STEPS}) to generate tints and shades.
             </p>
           )}
         </Panel>

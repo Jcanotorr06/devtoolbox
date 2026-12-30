@@ -1,10 +1,9 @@
 import Color from "colorjs.io";
+import { parseSrgbColor } from "./color.ts";
 
 function readColor(input: string, label: string) {
   try {
-    const color = new Color(input.trim()).to("srgb");
-    color.toGamut({ method: "clip", space: "srgb" });
-    return color;
+    return parseSrgbColor(input);
   } catch {
     throw new Error(`Enter a valid ${label} color, such as #123456 or rgb(18 52 86).`);
   }
