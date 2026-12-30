@@ -7,7 +7,7 @@ Free, open-source tools for formatting, converting, and debugging data. Search t
 | Format   | JSON formatter, SQL formatter, XML formatter, Markdown editor, text cleaner |
 | Convert  | YAML ↔ JSON, CSV ↔ JSON, timestamps, CSS units, colors, number bases, cURL to Fetch, JSON to TypeScript, image converter |
 | Encode   | Base64 and Base64URL, URL components and form values, string escaper |
-| Generate | UUID v4, random strings, SHA digests, temporary email, seeded JSON and CSV fixtures, QR codes, CSS clamp() |
+| Generate | UUID v4, random strings, SHA digests, temporary email, seeded JSON and CSV fixtures, QR codes, CSS clamp(), color shades |
 | Inspect  | Regular expressions, text and JSON diffs, URLs, JWT header and payload, cron schedules, JSONPath queries, JSON Schema, CSV tables, Unicode, color contrast, .env comparison, npm SemVer ranges, HAR files, JSON Lines, .gitignore patterns, translation files, CSS specificity |
 
 Tool inputs stay in the browser. Favorites and theme preferences are saved locally. The temporary email workspace connects to [Maildrop](https://maildrop.cc/), which provides public inboxes for sample messages. Markdown previews display image descriptions without requesting remote images.

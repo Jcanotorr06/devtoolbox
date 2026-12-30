@@ -36,6 +36,7 @@ const CssSpecificity = dynamic(() => import("./css-specificity-workspace"), { lo
 const CssClamp = dynamic(() => import("./css-clamp-workspace"), { loading });
 const Xml = dynamic(() => import("./xml-workspace"), { loading });
 const ImageConverter = dynamic(() => import("./image-converter-workspace"), { loading });
+const ColorShades = dynamic(() => import("./color-shades-workspace"), { loading });
 
 export function ToolWorkspace({ toolId }: { toolId: ToolId }) {
   if (isTransform(toolId))
@@ -92,5 +93,7 @@ export function ToolWorkspace({ toolId }: { toolId: ToolId }) {
       return <Xml />;
     case "image-converter":
       return <ImageConverter />;
+    case "color-shades":
+      return <ColorShades />;
   }
 }
