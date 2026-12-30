@@ -391,6 +391,15 @@ export const tools = [
     description: "Resize images locally and export PNG, JPEG, or WebP.",
     keywords: "picture photo jpg dimensions width height resize quality compression canvas",
   },
+  {
+    id: "color-shades",
+    slug: "color-shades-generator",
+    name: "Color Shades Generator",
+    category: "generators",
+    icon: "palette",
+    description: "Generate tints and shades for an opaque CSS color and copy HEX, RGB, HSL, or CSS variables.",
+    keywords: "color palette tints shades lighter darker mix css variables hex rgb hsl",
+  },
 ] as const satisfies readonly {
   id: string;
   slug: string;

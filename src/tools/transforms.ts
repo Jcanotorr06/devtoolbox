@@ -187,12 +187,9 @@ function parseUrl(input: string) {
 }
 
 async function convertColor(input: string): Promise<TransformResult> {
-  const { default: Color } = await import("colorjs.io");
-  const color = new Color(input.trim());
-  const rgb = color.to("srgb");
-  rgb.toGamut({ method: "clip", space: "srgb" });
-  const alpha = Math.min(1, Math.max(0, rgb.alpha));
-  rgb.alpha = alpha;
+  const { parseSrgbColor } = await import("./color.ts");
+  const rgb = parseSrgbColor(input);
+  const alpha = rgb.alpha;
   const decimal = (number: number) => Number(number.toFixed(3));
   const [red, green, blue] = rgb.coords.map((channel) =>
     decimal((channel ?? 0) * 255),

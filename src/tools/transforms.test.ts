@@ -100,3 +100,26 @@ test("text and string modes preserve order and distinguish whitespace from escap
   assert.equal(await escaper.run("a\t \\t", "whitespace"), "a\\t\\x20\\\\t");
   assert.equal(await escaper.run("<&>", "html"), "&lt;&amp;&gt;");
 });
+
+test("color conversion shares sRGB normalization while preserving alpha and 3-decimal precision", async () => {
+  const color = transformConfig("color");
+  const bare = await color.run("0000AE", "");
+  assert.deepEqual(bare, {
+    color: "#0000AE",
+    text: "#0000AE\nrgb(0 0 174)\nhsl(240 100% 34.118%)",
+  });
+
+  const translucent = await color.run("rgba(255, 0, 0, 0.5)", "");
+  assert.deepEqual(translucent, {
+    color: "#FF000080",
+    text: "#FF000080\nrgb(255 0 0 / 0.5)\nhsl(0 100% 50% / 0.5)",
+  });
+
+  const clipped = await color.run("color(display-p3 1 0 0)", "");
+  assert.deepEqual(clipped, {
+    color: "#FF0000",
+    text: "#FF0000\nrgb(255 0 0)\nhsl(0 100% 50%)",
+  });
+
+  await assert.rejects(async () => color.run("color-mix(in srgb, red, blue)", ""));
+});
